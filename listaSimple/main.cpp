@@ -43,5 +43,51 @@ int main(){
 		cout << ex.what() << endl;
 	}
 	
+	//prueba del metodo pop
+	try{
+		lista.pop(1); //eliminar uno de los de enmedio
+		lista.print();
+		lista.pop(0); //eliminar el primero
+		lista.print();
+		lista.pop(lista.getLength()-1); //eliminar el ultimo
+		lista.print();
+		
+		//eliminar dos mas:
+		lista.pop(0);
+		lista.pop(0);
+		lista.print();
+		
+		//eliminar el unico Nodo que queda
+		lista.pop(0);
+		lista.print();
+		
+		//tratar de eliminar otro Nodo: dispara excepcion
+		lista.pop(0);
+		lista.print();
+	}catch(exception &ex){
+		cout << ex.what() << endl;
+	}
+	
+	//llenar nuevos Nodos en la Lista
+	lista.push("Honduras");
+	lista.push("Guatemala");
+	lista.push("El Salvador");
+	lista.push("Nicaragua");
+	lista.push("Costa Rica");
+	lista.push("Panama");
+	lista.print();
+	
 	return 777;
 }
+
+
+
+
+
+
+
+
+
+
+
+

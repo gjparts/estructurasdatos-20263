@@ -96,6 +96,41 @@ class ListaSimple{
 			//se le cambia el valor
 			this->get(pos)->value = value;
 		}
+		Nodo *pop(int pos){
+			//guard clause por si no hay Nodos
+			if( this->length == 0 )
+				throw invalid_argument("No hay nodos para eliminar");
+			else{
+				//1) apuntar al Nodo a eliminar
+				Nodo *eliminar = this->get(pos);
+				//2) hacer la operacion de borrar dependiendo de la posicion:
+				if( eliminar == this->first ) //si el Nodo a borrar es el primer Nodo
+					this->first = this->first->next; //correr first al next de first
+				else{
+					//apuntar al Nodo que esta antes del Nodo a borrar
+					Nodo *anterior = this->get(pos-1);
+					//apuntar el next de anterior hacia el next de borrar
+					anterior->next = eliminar->next;
+				}
+				//3) si eliminar esta aputando al ultimo Nodo entonces:
+				if( eliminar == this->last ){
+					//si first apunta a NULL:
+					if(this->first == NULL)
+						this->last = NULL; //entonces last tambien apunta a NULL
+					else{
+						//apuntar last al Nodo anterior al eliminado
+						Nodo *anterior = this->get(pos-1);
+						this->last = anterior;
+					}
+				}
+				//4) apuntar a NULL el next de eliminar
+				eliminar->next = NULL;
+				//5) restar 1 a length
+				this->length--;
+				//6) retornar el Nodo eliminado
+				return eliminar;
+			}
+		}
 };
 
 #endif
