@@ -77,6 +77,13 @@ int main(){
 	lista.push("Panama");
 	lista.print();
 	
+	//prueba del metodo find
+	cout << "Nicaragua esta en la posicion " << lista.find("Nicaragua") << endl;
+	cout << "Honduras esta en la posicion " << lista.find("Honduras") << endl;
+	cout << "honduras esta en la posicion " << lista.find("honduras") << endl;
+	cout << "Mexico esta en la posicion " << lista.find("Mexico") << endl;
+	cout << "Panama esta en la posicion " << lista.find("Panama") << endl;
+	
 	return 777;
 }
 

@@ -96,6 +96,7 @@ class ListaSimple{
 			//se le cambia el valor
 			this->get(pos)->value = value;
 		}
+		//Metodo para extraer un Nodo de la lista
 		Nodo *pop(int pos){
 			//guard clause por si no hay Nodos
 			if( this->length == 0 )
@@ -130,6 +131,21 @@ class ListaSimple{
 				//6) retornar el Nodo eliminado
 				return eliminar;
 			}
+		}
+		//Metodo para buscar la primera posicion de determinado valor en la lista
+		int find(string buscar){
+			Nodo *tmp = this->first; //comenzar en el primer Nodo
+			int posicionActual = 0; //contador de saltos
+			
+			while(tmp != NULL){
+				if(tmp->value == buscar)
+					return posicionActual; //si value del Nodo es igual a lo buscado retornamos la posicion
+				
+				tmp = tmp->next; //pasar al siguiente nodo
+				posicionActual++; //suma 1 al contador de saltos
+			}
+			//si llego hasta aqui es porque no encontro nada:
+			return -1;
 		}
 };
 
