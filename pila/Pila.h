@@ -3,6 +3,7 @@
 #define PILA_H
 
 #include<iostream>
+#include<stdexcept>
 #include "Nodo.h"
 using namespace std;
 
@@ -50,6 +51,21 @@ class Pila{
 			}
 			cout << "NULL" << endl;
 			cout << "**************************************" << endl;
+		}
+		//Metodo pop: desapila/extrae el Nodo en el tope de la Pila y lo retorna al programador
+		Nodo *pop(){
+			//guard clause: si la Pila no tienen nodos entonces retornamos NULL
+			if(this->length == 0) throw invalid_argument("Pila no tiene Nodos para extraer");
+			//1) apuntar el Nodo extraer hacia el top de la Pila
+			Nodo *extraer = this->top;
+			//2) Mover top hacia el next del top actual
+			this->top = this->top->next;
+			//3) next del Nodo a extraer lo apuntamos a NULL para desconectarlo de la Pila
+			extraer->next = NULL;
+			//4) restar 1 a length
+			this->length--;
+			//5) retornar al programador el Nodo extraer
+			return extraer;
 		}
 };
 
